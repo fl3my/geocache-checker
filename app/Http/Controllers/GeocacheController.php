@@ -142,8 +142,13 @@ class GeocacheController extends Controller
         // If correct return success
         if ($found) {
             Cache::forget($key);
+
+            $geocache->increment('successful_attempts');
+
             return back()->with('status', 'Success! your coordinates are correct!');
         }
+
+        $geocache->increment('failed_attempts');
 
         // Return the amount of attempts left
         $remaining = $geocache->max_attempts - ($attempts + 1);

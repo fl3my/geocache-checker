@@ -1,13 +1,15 @@
 <x-layout>
     <h2>Show</h2>
 
-    <p><strong>Name:</strong> {{ $geocache->name }}</p>
-    <p><strong>GC Number:</strong> {{ $geocache->gc_number }}</p>
-    <p><strong>Latitude:</strong> {{ $geocache->latitude }}</p>
-    <p><strong>Longitude:</strong> {{ $geocache->longitude }}</p>
-    <p><strong>Radius (meters):</strong> {{ $geocache->radius_meters }}</p>
-    <p><strong>Max Attempts:</strong> {{ $geocache->max_attempts }}</p>
-    <p><strong>Cooldown (minutes):</strong> {{ $geocache->cooldown_minutes }}</p>
+    <p>Name: {{ $geocache->name }}</p>
+    <p>GC Number: {{ $geocache->gc_number }}</p>
+    <p>Latitude: {{ $geocache->latitude }}</p>
+    <p>Longitude: {{ $geocache->longitude }}</p>
+    <p>Radius (meters): {{ $geocache->radius_meters }}</p>
+    <p>Max Attempts: {{ $geocache->max_attempts }}</p>
+    <p>Cooldown (minutes): {{ $geocache->cooldown_minutes }}</p>
+    <p>Successful attempts: {{ $geocache->successful_attempts }}</p>
+    <p>Failed attempts: {{ $geocache->failed_attempts }}</p>
 
     @can('update', $geocache)
         <a href="{{ route('geocaches.edit', $geocache) }}">Edit</a>
