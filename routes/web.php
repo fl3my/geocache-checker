@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GeocacheController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,6 +20,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/', function () {
         return view('home');
     }) -> name('home');
+
+    Route::resource('geocaches', GeocacheController::class);
 });
-
-
