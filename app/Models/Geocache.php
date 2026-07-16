@@ -13,6 +13,12 @@ class Geocache extends Model
 
     protected $fillable = ['name', 'gc_number', 'latitude', 'longitude', 'radius_meters', 'max_attempts', 'cooldown_minutes'];
 
+    protected $casts = [
+        'latitude' => 'float',
+        'longitude' => 'float',
+        'radius_meters' => 'float',
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

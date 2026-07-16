@@ -16,6 +16,9 @@ Route::post('/login', [AuthController::class, 'login'])->name('login');
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+Route::get('/geocaches/{geocache}/check', [GeocacheController::class, 'check'])->name('geocaches.check');
+Route::post('/geocaches/{geocache}/check', [GeocacheController::class, 'checkAttempt'])->name('geocaches.check.attempt');
+
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
         return view('home');

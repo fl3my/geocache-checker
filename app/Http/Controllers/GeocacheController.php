@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Geocache;
+use App\Services\GeocacheLocationService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class GeocacheController extends Controller
 {
@@ -98,5 +100,54 @@ class GeocacheController extends Controller
         $geocache->delete();
 
         return redirect()->route('geocaches.index')->with('status', 'Geocache deleted!');
+    }
+
+    /**
+     * Return the check coordinate form
+     */
+    public function check(Geocache $geocache) {
+        return view('geocaches.check', compact('geocache'));
+    }
+
+    /**
+     * Check if the guests coordinates are correct
+     */
+    public function checkAttempt(Request $request, Geocache $geocache, GeocacheLocationService $locationService) {
+
+        $validated = $request->validate([
+            'latitude' => 'required',
+            'longitude' => 'required',
+        ]);
+
+        // Set a cache key for the request
+        $key = "geocache_attempts:". $request->ip() . ':' . $geocache->id;
+
+        // Get the number attempts for the cache key
+        $attempts = Cache::get($key, 0);
+
+        // If the number of attempts are over than what the cache owner has set
+        if ($attempts >= $geocache->max_attempts) {
+            return back()->with(
+                'status',
+                "No attempts remaining. Try again later."
+            );
+        }
+
+        // Add the attempt to the cache
+        Cache::put($key, $attempts + 1, now()->addMinutes($geocache->cooldown_minutes));
+
+        // Check if in radius
+        $found = $locationService->isWithinRadius($geocache, $validated['latitude'], $validated['longitude']);
+
+        // If correct return success
+        if ($found) {
+            Cache::forget($key);
+            return back()->with('status', 'Success! your coordinates are correct!');
+        }
+
+        // Return the amount of attempts left
+        $remaining = $geocache->max_attempts - ($attempts + 1);
+
+        return back()->with('status', "Fail! your coordinates are wrong! {$remaining} attempts remaining.");
     }
 }
