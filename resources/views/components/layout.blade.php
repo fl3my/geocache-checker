@@ -19,7 +19,10 @@
 </head>
 <body>
 <div>
-    {{ $slot }}
+    <x-nav />
+    <div>
+        {{ $slot }}
+    </div>
 </div>
 </body>
 </html>
