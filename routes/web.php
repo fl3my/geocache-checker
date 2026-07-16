@@ -21,5 +21,6 @@ Route::middleware('auth')->group(function () {
         return view('home');
     }) -> name('home');
 
-    Route::resource('geocaches', GeocacheController::class);
+    Route::resource('geocaches', GeocacheController::class)
+    -> parameters(['geocaches' => 'geocache']);
 });

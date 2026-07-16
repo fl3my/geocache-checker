@@ -85,7 +85,7 @@ class GeocacheController extends Controller
 
         $geocache->update($validated);
 
-        return redirect()->route('geocaches.show')->with('status', 'Geocache updated!');
+        return redirect()->route('geocaches.show', $geocache)->with('status', 'Geocache updated!');
     }
 
     /**
