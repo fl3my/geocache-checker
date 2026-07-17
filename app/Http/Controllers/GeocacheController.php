@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Images\Transformations\AddText;
 use App\Models\Geocache;
 use App\Services\GeocacheLocationService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Image;
+use Intervention\Image\Alignment;
 
 class GeocacheController extends Controller
 {
@@ -154,5 +157,19 @@ class GeocacheController extends Controller
         $remaining = $geocache->max_attempts - ($attempts + 1);
 
         return back()->with('status', "Fail! your coordinates are wrong! {$remaining} attempts remaining.");
+    }
+
+    public function image(Geocache $geocache) {
+
+        $correct = $geocache->successful_attempts;
+        $incorrect = $geocache->failed_attempts;
+
+        $image = Image::fromStorage('images/medium.jpg', disk: 'public')
+            ->resize(400,200)
+            ->transform(new AddText($correct, size:64, color:"#008000", margin:30))
+            ->transform(new AddText($incorrect, horizontal: Alignment::RIGHT, size:64, color:"#FF0000", margin:30))
+            ->transform(new AddText("Check\nCoords", Alignment::CENTER, size:42, color:"#000000"));
+
+        return response($image ->  toJpeg()->toBytes(), 200)->header('Content-Type', 'image/jpeg');
     }
 }
