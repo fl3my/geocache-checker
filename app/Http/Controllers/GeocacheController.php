@@ -39,13 +39,13 @@ class GeocacheController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required',
-            'gc_number' => 'required',
-            'latitude' => 'required',
-            'longitude' => 'required',
-            'radius_meters' => 'required',
-            'max_attempts' => 'required',
-            'cooldown_minutes' => 'required',
+            'name' => ['required', 'string', 'max:255'],
+            'gc_number' => ['required', 'string', 'regex:/^GC[A-Z0-9]+$/i'],
+            'latitude' => ['required', 'numeric', 'between:-90,90'],
+            'longitude' => ['required', 'numeric', 'between:-180,180'],
+            'radius_meters' => ['required', 'integer', 'min:1', 'max:1000'],
+            'max_attempts' => ['required', 'integer', 'min:1', 'max:20'],
+            'cooldown_minutes' => ['required', 'integer', 'min:0', 'max:1440'],
         ]);
 
         $request->user()->geocaches()->create($validated);
@@ -79,13 +79,13 @@ class GeocacheController extends Controller
 
         // Add props
         $validated = $request->validate([
-            'name' => 'required',
-            'gc_number' => 'required',
-            'latitude' => 'required',
-            'longitude' => 'required',
-            'radius_meters' => 'required',
-            'max_attempts' => 'required',
-            'cooldown_minutes' => 'required',
+            'name' => ['required', 'string', 'max:255'],
+            'gc_number' => ['required', 'string', 'regex:/^GC[A-Z0-9]+$/i'],
+            'latitude' => ['required', 'numeric', 'between:-90,90'],
+            'longitude' => ['required', 'numeric', 'between:-180,180'],
+            'radius_meters' => ['required', 'integer', 'min:1', 'max:1000'],
+            'max_attempts' => ['required', 'integer', 'min:1', 'max:20'],
+            'cooldown_minutes' => ['required', 'integer', 'min:0', 'max:1440'],
         ]);
 
         $geocache->update($validated);
@@ -118,8 +118,8 @@ class GeocacheController extends Controller
     public function checkAttempt(Request $request, Geocache $geocache, GeocacheLocationService $locationService) {
 
         $validated = $request->validate([
-            'latitude' => 'required',
-            'longitude' => 'required',
+            'latitude' => ['required', 'numeric', 'between:-90,90'],
+            'longitude' => ['required', 'numeric', 'between:-180,180'],
         ]);
 
         // Set a cache key for the request
