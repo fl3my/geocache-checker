@@ -168,7 +168,12 @@ class GeocacheController extends Controller
         $correct = $geocache->successful_attempts;
         $incorrect = $geocache->failed_attempts;
 
-        $image = Image::fromStorage('images/medium.jpg', disk: 'public')
+        $path = public_path('images/medium.jpg');
+        if (!file_exists($path)) {
+            abort(500, "File not found at: $path");
+        }
+
+        $image = Image::fromPath(public_path('images/medium.jpg'))
             ->resize(400,200)
             ->transform(new AddText($correct, size:64, color:"#008000", margin:30))
             ->transform(new AddText($incorrect, horizontal: Alignment::RIGHT, size:64, color:"#FF0000", margin:30))
