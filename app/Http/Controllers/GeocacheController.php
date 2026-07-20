@@ -43,8 +43,8 @@ class GeocacheController extends Controller
             'gc_number' => ['required', 'string', 'regex:/^GC[A-Z0-9]+$/i'],
             'latitude' => ['required', 'numeric', 'between:-90,90'],
             'longitude' => ['required', 'numeric', 'between:-180,180'],
-            'radius_meters' => ['required', 'integer', 'min:1', 'max:1000'],
-            'max_attempts' => ['required', 'integer', 'min:1', 'max:20'],
+            'radius_meters' => ['required', 'integer', 'min:0', 'max:1000'],
+            'max_attempts' => ['required', 'integer', 'min:1', 'max:99'],
             'cooldown_minutes' => ['required', 'integer', 'min:0', 'max:1440'],
         ]);
 
@@ -87,8 +87,8 @@ class GeocacheController extends Controller
             'gc_number' => ['required', 'string', 'regex:/^GC[A-Z0-9]+$/i'],
             'latitude' => ['required', 'numeric', 'between:-90,90'],
             'longitude' => ['required', 'numeric', 'between:-180,180'],
-            'radius_meters' => ['required', 'integer', 'min:1', 'max:1000'],
-            'max_attempts' => ['required', 'integer', 'min:1', 'max:20'],
+            'radius_meters' => ['required', 'integer', 'min:0', 'max:1000'],
+            'max_attempts' => ['required', 'integer', 'min:1', 'max:99'],
             'cooldown_minutes' => ['required', 'integer', 'min:0', 'max:1440'],
         ]);
 

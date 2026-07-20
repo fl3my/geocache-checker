@@ -1,7 +1,7 @@
 <x-layout>
 
     <div class="flex justify-between mt-2 align">
-        <p>Back to<a href="{{ route('geocaches.index') }}" class="text-primary"> posts</a></p>
+        <p>Back to<a href="{{ route('geocaches.index') }}" class="text-primary"> geocaches</a></p>
 
         <div class="flex">
         @can('update', $geocache)
@@ -58,5 +58,6 @@
         </button>
     </div>
 
+    <a href="{{route('geocaches.show', $geocache) . '/check'}}" class="btn">Test check page</a>
 </x-layout>
 

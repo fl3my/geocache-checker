@@ -1,4 +1,5 @@
 <x-layout>
+    <p>Back to<a href="{{ route('geocaches.index') }}" class="text-primary"> geocaches</a></p>
     <form method="POST" action="{{ route('geocaches.update', $geocache) }}" class="w-full max-w-md mx-auto px-4 sm:px-6 rounded-box border-base-200 border-2 p-4 mt-5 md:mt-20">
         @csrf
         @method("PUT")
