@@ -58,7 +58,11 @@ class GeocacheController extends Controller
      */
     public function show(Geocache $geocache)
     {
-        return view('geocaches.show', compact('geocache'));
+        $url = route('geocaches.show', $geocache);
+
+        $html = '<a href="' . $url . '/check' . '"><img src="' . $url . '/image" alt="' . e($geocache->name) . '" width="150"></a>';
+
+        return view('geocaches.show', compact('geocache', 'html'));
     }
 
     /**
