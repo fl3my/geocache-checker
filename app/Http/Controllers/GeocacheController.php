@@ -21,7 +21,7 @@ class GeocacheController extends Controller
 
     public function index()
     {
-        $geocaches = Geocache::with('user')->latest()->paginate(10);
+        $geocaches = auth()->user()->geocaches()->latest()->paginate(10);
         return view('geocaches.index', compact('geocaches'));
     }
 

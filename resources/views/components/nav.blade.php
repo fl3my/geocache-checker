@@ -7,16 +7,20 @@
                 <label for="navbar-1-toggle" class="btn btn-ghost btn-square lg:hidden">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block h-5 w-5 stroke-current"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path> </svg>
                 </label>
-                <button class="btn btn-ghost text-xl">Geocache Checker</button>
+                <a href="{{ route('home') }}" class="btn btn-ghost text-xl">Geocache Checker</a>
             </div>
-            @auth
+
                 <div class="navbar-center hidden lg:flex">
                     <ul class="menu menu-horizontal menu-lg">
-                        <li><a href="{{ route('geocaches.index') }}">Your Geocaches</a></li>
-                        <li><a href="{{ route('geocaches.create') }}">Create Geocache</a></li>
+
+                        <li><a href="{{ route('home') }}">Home</a></li>
+                        @auth
+                            <li><a href="{{ route('geocaches.index') }}">Your Geocaches</a></li>
+                            <li><a href="{{ route('geocaches.create') }}">Create Geocache</a></li>
+                        @endauth
                     </ul>
                 </div>
-            @endauth
+
 
             <div class="navbar-end hidden lg:flex">
                 <ul class="menu menu-horizontal menu-lg">
@@ -41,6 +45,8 @@
         <div class="collapse-content lg:hidden z-1">
 
             <ul class="menu menu-lg">
+                <li><a href="{{ route('home') }}">Home</a></li>
+
                 @guest
                     <li><a href="{{ route('login') }}">Login</a></li>
                     <li><a href="{{ route('register') }}">Register</a></li>
