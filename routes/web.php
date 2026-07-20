@@ -4,9 +4,10 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GeocacheController;
 use Illuminate\Support\Facades\Route;
 
+
 Route::get('/', function () {
-    return redirect('/login');
-});
+    return view('home');
+}) -> name('home');
 
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register');
@@ -21,10 +22,6 @@ Route::post('/geocaches/{geocache}/check', [GeocacheController::class, 'checkAtt
 Route::get('/geocaches/{geocache}/image', [GeocacheController::class, 'image'])->name('geocache.image');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', function () {
-        return view('home');
-    }) -> name('home');
-
     Route::resource('geocaches', GeocacheController::class)
     -> parameters(['geocaches' => 'geocache']);
 });

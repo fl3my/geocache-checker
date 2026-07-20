@@ -1,6 +1,4 @@
 <x-layout>
-    <h2>Register</h2>
-
     @if ($errors->any())
         <div>
             <ul>
@@ -10,18 +8,25 @@
             </ul>
         </div>
     @endif
+        <form method="POST" action="{{ route('register') }}" class="w-full max-w-md mx-auto px-4 sm:px-6 rounded-box border-base-200 border-2 p-4">
+            @csrf
+            <fieldset class="fieldset">
+                <label class="label" for="name">Name</label>
+                <input type="text" name="name" placeholder="Name" value="{{ old('name') }}"  class="input input-lg w-full" required />
 
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
-        <input type="text" name="name" placeholder="Name" value="{{ old('name') }}" required />
-        <input type="email" name="email" placeholder="Email" value="{{ old('email') }}" required />
-        <input type="password" name="password" placeholder="Password" required />
-        <input type="password" name="password_confirmation" placeholder="Confirm Password" required />
-        <button type="submit">Register</button>
-    </form>
+                <label class="label" for="email">Email</label>
+                <input type="email" name="email" placeholder="Email" value="{{ old('email') }}" class="input input-lg w-full" required />
 
-    <div>
-        Already have an account? <a href="{{ route('login') }}">Login</a>
-    </div>
+                <label class="label" for="password">Password</label>
+                <input type="password" name="password" placeholder="Password" class="input input-lg w-full" required />
 
+                <label class="label" for="password_confirmation">Password Confirmation</label>
+                <input type="password" name="password_confirmation" placeholder="Confirm Password" class="input input-lg w-full" required />
+
+                <button type="submit" class="btn btn-lg btn-primary text-white">Register</button>
+            </fieldset>
+            <div class="text-center text-xl mt-2">
+                Already have an account? <a href="{{ route('login') }}" class="font-bold text-primary">Login</a>
+            </div>
+        </form>
 </x-layout>

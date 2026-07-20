@@ -30,7 +30,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('dashboard');
+        return redirect()->route('geocaches.index');
     }
 
     public function showLogin()
@@ -47,7 +47,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended('home');
+            return redirect()->intended(route('geocaches.index'));
         }
 
         return back()->withErrors([
