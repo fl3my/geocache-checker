@@ -1,5 +1,5 @@
 <x-layout>
-    <form method="POST" action="{{ route('login') }}" class="w-full max-w-md mx-auto px-4 sm:px-6 rounded-box border-base-200 border-2 p-4 mt-5 md:mt-20">
+    <form method="POST" action="{{ route('login.store') }}" class="w-full max-w-md mx-auto px-4 sm:px-6 rounded-box border-base-200 border-2 p-4 mt-5 md:mt-20">
         @csrf
         <fieldset class="fieldset">
             <h2 class="text-2xl font-bold text-center">Login</h2>
