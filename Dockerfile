@@ -1,3 +1,12 @@
+FROM node:20-alpine AS assets
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY tailwind.config.js postcss.config.js vite.config.js ./
+COPY resources/ resources/
+COPY app/ app/
+RUN npm run build
+
 FROM php:8.5-fpm
 
 # System deps
@@ -18,6 +27,8 @@ WORKDIR /var/www
 COPY . .
 
 RUN composer install --optimize-autoloader --no-dev --no-interaction
+
+COPY --from=assets /app/public/build ./public/build
 
 RUN mkdir -p database && touch database/database.sqlite \
     && chown -R www-data:www-data /var/www \

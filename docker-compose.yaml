@@ -7,7 +7,6 @@ services:
             - ./storage:/var/www/storage
             - ./database:/var/www/database   # persists sqlite file
         env_file: .env
-        depends_on: []
 
     webserver:
         image: nginx:alpine
