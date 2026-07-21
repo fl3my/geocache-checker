@@ -1,10 +1,12 @@
 FROM node:25-alpine AS assets
+
 WORKDIR /app
+
 COPY package*.json ./
 RUN npm install
-COPY vite.config.js ./
-COPY resources/ resources/
-COPY app/ app/
+
+COPY . .
+
 RUN npm run build
 
 FROM php:8.5-fpm
