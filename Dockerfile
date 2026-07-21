@@ -2,7 +2,7 @@ FROM node:20-alpine AS assets
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
-COPY tailwind.config.js postcss.config.js vite.config.js ./
+COPY vite.config.js ./
 COPY resources/ resources/
 COPY app/ app/
 RUN npm run build
