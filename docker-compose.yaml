@@ -16,6 +16,9 @@ services:
             - "80:80"
         volumes:
             - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf
-            - ./public:/var/www/public
+            - public_build:/var/www/public/build
         depends_on:
             - app
+
+volumes:
+    public_build:
